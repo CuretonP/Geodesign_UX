@@ -24,8 +24,11 @@ jobs:
       - name: Test the add-in's built-in game server
         run: dotnet run --project arcgis-pro-addin/ServerTest -c Release
 
+      # Esri's packaging step needs Visual Studio's MSBuild (not dotnet build)
+      - uses: microsoft/setup-msbuild@v2
+
       - name: Build the add-in
-        run: dotnet build arcgis-pro-addin/GeodesignUX/GeodesignUX.csproj -c Release
+        run: msbuild arcgis-pro-addin/GeodesignUX/GeodesignUX.csproj /restore /p:Configuration=Release /v:minimal
 
       - name: Find the .esriAddinX
         id: addin

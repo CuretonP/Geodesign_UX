@@ -39,6 +39,6 @@ ArcGIS Pro's own browser control (`ArcGIS.Desktop.Framework.Controls.WebViewBrow
 GitHub Actions builds the add-in on every change (`.github/workflows/arcgis-pro-addin.yml`). To build it on your own computer:
 
 - **Visual Studio 2022** with the ArcGIS Pro SDK: open `GeodesignUX/GeodesignUX.csproj` and build. Press F5 to start ArcGIS Pro with the add-in.
-- **Command line:** with the .NET 8 SDK, run `dotnet build arcgis-pro-addin/GeodesignUX/GeodesignUX.csproj -c Release`. This uses Esri's `Esri.ArcGISPro.Extensions30` NuGet package, so ArcGIS Pro doesn't need to be installed. The add-in is written to `bin/Release`.
+- **Command line:** from a Developer Command Prompt for Visual Studio 2022, run `msbuild arcgis-pro-addin/GeodesignUX/GeodesignUX.csproj /restore /p:Configuration=Release`. This uses Esri's `Esri.ArcGISPro.Extensions30` NuGet package, so ArcGIS Pro doesn't need to be installed. Use Visual Studio's MSBuild rather than `dotnet build`, because Esri's packaging step only runs there. The add-in is written to `bin/Release`.
 
 Build from a full copy of the repository, because the project packs the game from `public/`.
