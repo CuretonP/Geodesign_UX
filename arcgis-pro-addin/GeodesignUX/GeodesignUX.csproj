@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Geodesign UX card game - ArcGIS Pro add-in.
+  Builds against Esri's ArcGIS Pro SDK NuGet package, so ArcGIS Pro does not have to be
+  installed on the build machine (GitHub Actions builds it on a Windows runner).
+  The browser game in ../../public is zipped into the add-in at build time.
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <SelfContained>false</SelfContained>
+    <UseWPF>true</UseWPF>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <RootNamespace>GeodesignUX</RootNamespace>
+    <AssemblyName>GeodesignUX</AssemblyName>
+    <Nullable>disable</Nullable>
+    <NoWarn>1591;CA1416;NU1701</NoWarn>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <!-- the folder holding the browser game -->
+    <GameDir>$(MSBuildProjectDirectory)\..\..\public</GameDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- ArcGIS Pro 3.3 or later. Self-contained: Pro is not needed to compile. -->
+    <PackageReference Include="Esri.ArcGISPro.Extensions30" Version="3.3.0.52636" />
+    <!-- WebView2 types for compiling only; ArcGIS Pro supplies WebView2 at run time. -->
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2210.55" ExcludeAssets="runtime;native;build;buildTransitive" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Config.daml" />
+    <Content Include="Images\*.png" />
+    <Content Include="DarkImages\*.png" />
+  </ItemGroup>
+
+  <!-- Zip the browser game and embed it in the add-in assembly. -->
+  <Target Name="EmbedGame" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(GameDir)\index.html')" Text="Can't find the game at $(GameDir). Build from a full copy of the repository." />
+    <MakeDir Directories="$(BaseIntermediateOutputPath)" />
+    <ZipDirectory SourceDirectory="$(GameDir)" DestinationFile="$(BaseIntermediateOutputPath)game.zip" Overwrite="true" />
+    <ItemGroup>
+      <EmbeddedResource Include="$(BaseIntermediateOutputPath)game.zip" LogicalName="GeodesignUX.game.zip" />
+    </ItemGroup>
+  </Target>
+</Project>

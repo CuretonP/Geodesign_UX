@@ -1,2 +1,7 @@
 node_modules/
 data/
+
+# ArcGIS Pro add-in build output
+arcgis-pro-addin/**/bin/
+arcgis-pro-addin/**/obj/
+*.esriAddinX

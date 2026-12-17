@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ArcGIS defaultAssembly="GeodesignUX.dll" defaultNamespace="GeodesignUX" xmlns="http://schemas.esri.com/DADF/Registry" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schemas.esri.com/DADF/Registry file:///C:/Program%20Files/ArcGIS/Pro/bin/ArcGIS.Desktop.Framework.xsd">
+  <AddInInfo id="{6b8f2c1e-4d7a-4f3b-9a2e-5c1d0e7f8a91}" version="1.0" desktopVersion="3.3.52636">
+    <Name>Geodesign UX Card Game</Name>
+    <Description>Geodesign UX: Processes for Climate Futuring. Play the card game and its five stage gameboards in a pane inside ArcGIS Pro, next to your maps.</Description>
+    <Image>Images\GeodesignUX64.png</Image>
+    <Author>Paul Cureton and Lisha He, Future Environments Lab</Author>
+    <Company>ImaginationLancaster, Lancaster University, https://futureenvironmentslab.co.uk/tools/</Company>
+    <Date>12/17/2026</Date>
+    <Subject>Framework</Subject>
+  </AddInInfo>
+  <modules>
+    <insertModule id="GeodesignUX_Module" className="Module1" autoLoad="false" caption="Geodesign UX">
+      <tabs>
+        <tab id="GeodesignUX_Tab" caption="Geodesign UX" keytip="GU">
+          <group refID="GeodesignUX_Group" />
+        </tab>
+      </tabs>
+      <groups>
+        <group id="GeodesignUX_Group" caption="Geodesign UX" appearsOnAddInTab="true" keytip="G">
+          <button refID="GeodesignUX_OpenGame" size="large" />
+          <button refID="GeodesignUX_OpenInBrowser" size="small" />
+        </group>
+      </groups>
+      <controls>
+        <button id="GeodesignUX_OpenGame" caption="Geodesign UX Card Game" className="OpenGameButton" loadOnClick="true" keytip="P"
+                smallImage="Images\GeodesignUX16.png" largeImage="Images\GeodesignUX32.png">
+          <tooltip heading="Geodesign UX Card Game">Open the Geodesign UX: Processes for Climate Futuring card game in a pane. Drag the pane's tab to dock it beside a map, or float it on a second screen.<disabledText /></tooltip>
+        </button>
+        <button id="GeodesignUX_OpenInBrowser" caption="Open in web browser" className="OpenInBrowserButton" loadOnClick="true" keytip="W"
+                smallImage="Images\GeodesignUX16.png" largeImage="Images\GeodesignUX32.png">
+          <tooltip heading="Open in web browser">Open the game in your default web browser instead. Sessions saved there are kept separately from the pane's.<disabledText /></tooltip>
+        </button>
+      </controls>
+      <panes>
+        <pane id="GeodesignUX_GamePane" caption="Geodesign UX" className="GamePaneViewModel" smallImage="Images\GeodesignUX16.png"
+              defaultTab="GeodesignUX_Tab" defaultTool="esri_mapping_navigateTool">
+          <content className="GamePaneView" />
+        </pane>
+      </panes>
+    </insertModule>
+  </modules>
+</ArcGIS>

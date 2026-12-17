@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Checks the add-in's built-in game server without ArcGIS Pro (run on the build machine). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <GameDir>$(MSBuildProjectDirectory)\..\..\public</GameDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\GeodesignUX\GameServer.cs" Link="GameServer.cs" />
+  </ItemGroup>
+  <Target Name="EmbedGame" BeforeTargets="PrepareForBuild">
+    <MakeDir Directories="$(BaseIntermediateOutputPath)" />
+    <ZipDirectory SourceDirectory="$(GameDir)" DestinationFile="$(BaseIntermediateOutputPath)game.zip" Overwrite="true" />
+    <ItemGroup>
+      <EmbeddedResource Include="$(BaseIntermediateOutputPath)game.zip" LogicalName="GeodesignUX.game.zip" />
+    </ItemGroup>
+  </Target>
+</Project>

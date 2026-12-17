@@ -1,0 +1,31 @@
+<UserControl x:Class="GeodesignUX.GamePaneView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:extensions="clr-namespace:ArcGIS.Desktop.Extensions;assembly=ArcGIS.Desktop.Extensions"
+             xmlns:frameworkControls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
+             mc:Ignorable="d"
+             d:DesignHeight="600" d:DesignWidth="1000">
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <extensions:DesignOnlyResourceDictionary Source="pack://application:,,,/ArcGIS.Desktop.Framework;component\Themes\Default.xaml"/>
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </UserControl.Resources>
+  <DockPanel Background="#0E261B">
+    <!-- slim bar: back to the game after following a link, or open it in a full web browser -->
+    <DockPanel DockPanel.Dock="Top" Height="30" LastChildFill="False" Margin="8,0">
+      <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center" Foreground="White" FontWeight="SemiBold"
+                 Text="Geodesign UX: Processes for Climate Futuring" />
+      <Button DockPanel.Dock="Right" Margin="6,3,0,3" Padding="10,0" Content="Open in web browser"
+              Command="{Binding OpenInBrowserCommand}" Style="{DynamicResource Esri_SimpleButton}"
+              ToolTip="Open the game in your default web browser. Saved sessions there are kept separately." />
+      <Button DockPanel.Dock="Right" Margin="6,3,0,3" Padding="10,0" Content="Back to game"
+              Command="{Binding ReturnToGameCommand}" Style="{DynamicResource Esri_SimpleButton}"
+              ToolTip="Return to the card game, e.g. after following a link to a website. Your session is kept." />
+    </DockPanel>
+    <frameworkControls:WebViewBrowser Source="{Binding SourceUri, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+  </DockPanel>
+</UserControl>

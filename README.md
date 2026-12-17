@@ -68,6 +68,7 @@ Double-click a card to see its front and reverse. Press **F** to flip a card and
 | **Any web host** | Upload the `public/` folder. | One per browser |
 | **WordPress** | The plugin in `wordpress-plugin/` | One per browser |
 | **Multiplayer server** | Node.js 18 or newer | Many players per table, many tables |
+| **ArcGIS Pro** | ArcGIS Pro 3.3 or later | One per pane |
 | **GameMaker** | GameMaker 2024 or newer (made for 2026.1.3) | Desktop build |
 
 ### Play in the browser (GitHub Pages)
@@ -99,6 +100,10 @@ The plugin in `wordpress-plugin/geodesign-ux/` adds a **Geodesign UX Card Game**
 
 Shortcode options: `[geodesign_ux width="1200px"]` sets a maximum width, and `fullscreen="no"` hides the Full screen and new-tab links. The plugin's `readme.txt` has the details. The WordPress version is single-player: it looks for a game server first and, finding none, saves each player's session in their browser.
 
+### ArcGIS Pro
+
+The add-in in `arcgis-pro-addin/` adds a **Geodesign UX** tab to the ArcGIS Pro ribbon. Its button opens the game in a pane that you can dock beside a map. Download **GeodesignUX.esriAddinX** from the [ArcGIS Pro add-in (latest)](https://github.com/CuretonP/Geodesign_UX/releases/tag/arcgis-pro-addin-latest) release and double-click it to install. See [arcgis-pro-addin/README.md](arcgis-pro-addin/README.md).
+
 ### GameMaker
 
 Open `gamemaker/GeodesignUX.yyp` in GameMaker. This version has all the cards in seven piles, the five gameboards, card flipping, dragging and close-up reading. It doesn't yet have post-its, blank-card writing, the Methods Helper, PDF export or multiplayer. See [gamemaker/README.md](gamemaker/README.md).
@@ -114,6 +119,7 @@ public/                  the browser game (shared by every web version)
   sounds/ fonts/ lib/    sounds, fonts, jsPDF
 server.js                multiplayer server (Node.js + ws)
 wordpress-plugin/        WordPress plugin
+arcgis-pro-addin/        ArcGIS Pro add-in (ribbon button + game pane)
 gamemaker/               GameMaker project
 docs/                    multiplayer guide and screenshots
 .github/workflows/       GitHub Pages deployment

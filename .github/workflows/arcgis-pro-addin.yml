@@ -1,0 +1,60 @@
+# Builds the ArcGIS Pro add-in (GeodesignUX.esriAddinX) on a Windows runner.
+# ArcGIS Pro isn't needed: the build uses Esri's ArcGIS Pro SDK NuGet package.
+# The finished add-in is attached to the "ArcGIS Pro add-in (latest)" release.
+name: Build ArcGIS Pro add-in
+on:
+  push:
+    branches: [main]
+    paths: ["arcgis-pro-addin/**", "public/**", ".github/workflows/arcgis-pro-addin.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: arcgis-pro-addin
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Test the add-in's built-in game server
+        run: dotnet run --project arcgis-pro-addin/ServerTest -c Release
+
+      - name: Build the add-in
+        run: dotnet build arcgis-pro-addin/GeodesignUX/GeodesignUX.csproj -c Release
+
+      - name: Find the .esriAddinX
+        id: addin
+        shell: pwsh
+        run: |
+          $f = Get-ChildItem -Path arcgis-pro-addin/GeodesignUX -Recurse -Filter *.esriAddinX | Select-Object -First 1
+          if (-not $f) { Get-ChildItem -Recurse arcgis-pro-addin/GeodesignUX/bin | Select-Object FullName; throw "No .esriAddinX was produced" }
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item $f.FullName dist/GeodesignUX.esriAddinX
+          "Built $($f.FullName) ($([math]::Round($f.Length/1MB,1)) MB)"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GeodesignUX-ArcGIS-Pro-add-in
+          path: dist/GeodesignUX.esriAddinX
+
+      - name: Publish to the "ArcGIS Pro add-in (latest)" release
+        if: github.ref == 'refs/heads/main'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "arcgis-pro-addin-latest"
+          $notes = "Geodesign UX card game for ArcGIS Pro 3.3 or later. Download GeodesignUX.esriAddinX and double-click it to install, then restart ArcGIS Pro. Built from $env:GITHUB_SHA."
+          gh release view $tag 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag dist/GeodesignUX.esriAddinX --title "ArcGIS Pro add-in (latest)" --notes $notes --target $env:GITHUB_SHA
+          } else {
+            gh release edit $tag --notes $notes
+            gh release upload $tag dist/GeodesignUX.esriAddinX --clobber
+          }
+          $global:LASTEXITCODE = 0
