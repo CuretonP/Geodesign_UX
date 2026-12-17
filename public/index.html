@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geodesign UX card game</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230e261b%27/%3E%3Cpath d=%27M16 8v16M8 16h16%27 stroke=%27%235edfe8%27 stroke-width=%275%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<meta name="claude:search" content="Geodesign UX: Processes for Climate Futuring. A digital tabletop version of the Geodesign UX workshop card pack. Players switch between five stage gameboards (Wicked Problems, Data Needs, Methods, Scenarios, Change Models), drag illustrated cards onto them, add post-it notes and icons, record a review decision and export the session as a PDF.">
+<style>
+/* Geodesign UX: the card pack brought onto a table, built on the DTNET+ card game.
+   COLOUR and TYPE: from the Geodesign Toolkit Figma file: deep green #0E261B, grey #D9D9D9/#606060, stage colours; Jaldi.
+   LAYOUT: fixed 1920x1080 stage scaled to the window. */
+@font-face{font-family:"Jaldi";src:url(fonts/jaldi-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Jaldi";src:url(fonts/jaldi-latin-ext-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Jaldi";src:url(fonts/jaldi-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Jaldi";src:url(fonts/jaldi-latin-ext-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{color-scheme:light;--teal:#0e261b;--teal2:#081a12;--green:#5edfe8;--soft:#d6f6f8;--bg:#f2f2f2;--ink:#0e261b;--navy:#0e261b;--muted:#606060;--line:#d9d9d9;--danger:#b83434}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#0e261b;overflow:hidden}
+body{font:17px/1.4 "Jaldi",system-ui,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--bg);overflow:hidden}
+button{font:700 19px/1 "Jaldi",sans-serif;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--teal);height:44px;padding:0 18px;cursor:pointer}
+button:hover{background:#eaf7f7}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+button.pri{background:var(--teal);border-color:var(--teal);color:#fff}button.pri:hover{background:var(--teal2)}
+button.acc{background:var(--soft);border-color:var(--soft);color:var(--teal2)}button.acc:hover{background:var(--green)}
+button.dan{color:var(--danger)}button.dan:hover{background:#ffe8e8}
+button.quiet{background:var(--bg);border-color:var(--bg);color:var(--ink)}
+button:disabled{background:#ececec;border-color:#ececec;color:#a5a5a5;cursor:default}
+.head{font-family:"Jaldi",sans-serif;font-weight:700}
+.logo{font:700 30px/1 "Jaldi",sans-serif;color:var(--teal2);letter-spacing:-.5px;white-space:nowrap}.logo sup{color:#fff;background:var(--teal);font-weight:700;font-size:.5em;padding:2px 6px;border-radius:6px;margin-left:4px;vertical-align:.5em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<style>
+#menu{position:absolute;inset:36px 40px;background:#fff;border:1px solid var(--line);border-radius:18px}
+#menu .logo{position:absolute;left:52px;top:40px;font-size:34px}
+#cover{position:absolute;left:60px;top:114px;width:322px;height:450px;border-radius:14px}
+#mtitle{position:absolute;left:410px;top:150px;width:400px}#mtitle h1{margin:0 0 14px;font-size:44px;line-height:1.05;color:var(--teal2)}#mtitle p{margin:0 0 12px;font-size:20px;color:var(--muted)}#mtitle .st{display:flex;flex-direction:column;gap:7px;margin-top:22px;font-size:18px;font-weight:700}#mtitle .st span{display:flex;align-items:center;gap:10px}#mtitle .st i{width:16px;height:16px;border-radius:50%;flex:none}
+#menubtns{position:absolute;left:60px;top:614px;display:flex;flex-wrap:wrap;gap:16px;width:640px}
+#menubtns button{height:60px;font-size:20px;padding:0 30px}#menubtns .quiet{height:48px}
+#join{position:absolute;left:60px;top:600px;width:660px}
+#join h2{margin:0 0 6px;font-size:26px}#join .sub{margin:0 0 18px;color:var(--muted);font-size:18px}
+#join .row{display:flex;gap:16px;margin-bottom:16px}
+#join label{flex:1;display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:16px;color:var(--ink)}
+#join input{height:52px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:20px "Jaldi";-webkit-user-select:text;user-select:text}
+#join .btns{display:flex;gap:12px;flex-wrap:wrap}#join .btns button{height:56px;font-size:20px;padding:0 28px}
+#join .err{color:var(--danger);font-weight:700;min-height:24px;margin:-6px 0 6px}
+#invite{margin-top:16px;color:var(--muted);font-size:17px;display:flex;gap:10px;align-items:center}
+#invite code{background:var(--bg);border-radius:8px;padding:6px 10px;color:var(--ink);font:16px ui-monospace,monospace;-webkit-user-select:text;user-select:text}
+#invite button{height:36px;font-size:16px;padding:0 14px}
+#tabs{position:absolute;left:860px;top:84px;display:flex;gap:8px}
+#tabs button{height:42px;font-size:18px}
+#page{position:absolute;left:860px;top:154px;width:573px;height:800px}
+#page img{width:100%;height:100%;display:block}
+#art{position:absolute;left:1460px;top:214px;width:308px;height:431px}
+#felback{position:absolute;left:60px;bottom:40px;display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:12px;background:var(--teal);color:#fff;font:700 20px/1 "Jaldi",sans-serif;text-decoration:none}
+#felback:hover{background:#163d2b}#felback:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+#teamlink{position:absolute;left:1460px;top:684px;width:308px;height:50px}
+#pager{position:absolute;left:1460px;top:902px;display:flex;gap:8px}#pager button{height:52px}
+.tcard{position:absolute;inset:0;background:var(--teal);border-radius:22px;color:#fff}
+.tcard i{position:absolute;inset:46px 38px;border:4.5px solid var(--green);border-radius:22px}
+.tcard h2{position:absolute;left:60px;top:58px;margin:0;font-size:44.6px;line-height:1.2}
+.tcard.book{display:flex;flex-direction:column;align-items:center;text-align:center;padding:70px 60px 0}
+#page .tcard.book img{width:250px;height:378px;display:block;flex:none;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.45);position:relative;z-index:1}
+.tcard.book h2,.tcard.book p{position:static;margin:0;z-index:1}.tcard.book h2{margin:30px 0 8px;font-size:30px;line-height:1.15}
+.tcard.book .by{font-size:20px;color:var(--green);white-space:normal}.tcard.book .desc{margin-top:14px;font-size:19px;line-height:1.4;white-space:normal}
+.tcard.book .booklink{position:relative;z-index:1;margin-top:20px;display:inline-flex;align-items:center;height:50px;padding:0 24px;border-radius:12px;background:var(--green);color:var(--teal2);font:700 20px/1 "Jaldi",sans-serif;text-decoration:none}
+.tcard.book .booklink:hover{background:#fff}.tcard.book .booklink:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.tcard p{position:absolute;left:60px;right:60px;top:140px;margin:0;white-space:pre-line;font-size:24.5px;line-height:1.45}
+</style>
+<section id="menu">
+  <div class="logo">Geodesign<sup>UX</sup></div>
+  <img id="cover" src="ui/cover.webp" alt="Geodesign UX card pack cover: Processes for Climate Futuring, ImaginationLancaster and Lancaster University">
+  <div id="mtitle"><h1 class="head">Processes for Climate Futuring</h1><p>A collaborative geodesign workshop card game. Cards by Paul Cureton &amp; Lisha He, ImaginationLancaster.</p>
+    <div class="st"><span><i style="background:#F1972C"></i>Stage 1 · Baseline</span><span><i style="background:#5EDFE8"></i>Stage 2 · Geodesign</span><span><i style="background:#B423A5"></i>Stage 3 · Methods</span><span><i style="background:#F4DD0D"></i>Stage 4 · Outcomes</span><span><i style="background:#375BB7"></i>Stage 5 · Scenarios</span><span><i style="background:#DD7C6F"></i>Conflict &amp; Resolution · any stage</span></div></div>
+  <div id="menubtns">
+    <button class="pri" id="bnew">Start new session</button>
+    <button id="bcont">Continue session</button>
+  </div>
+  <form id="join" hidden autocomplete="off">
+    <h2 class="head" id="jtitle">Join a table</h2>
+    <p class="sub" id="jsub">Everyone who joins the same table shares the gameboards live.</p>
+    <div class="row">
+      <label>Your name<input id="jname" maxlength="24" required placeholder="e.g. Sam"></label>
+      <label>Table<input id="jtable" maxlength="40" required placeholder="e.g. group-a"></label>
+      <label id="jcodel" hidden>Access code<input id="jcode" maxlength="40"></label>
+    </div>
+    <div class="err" id="jerr"></div>
+    <div class="btns">
+      <button class="pri" id="jgo" type="submit">Join table</button>
+      <button type="button" id="jback" hidden>Back to table</button>
+      <button type="button" class="dan" id="jreset" hidden>New session for this table</button>
+    </div>
+    <div id="invite" hidden>Invite others: <code id="ilink"></code><button type="button" id="icopy">Copy link</button></div>
+  </form>
+  <div id="tabs"></div>
+  <div id="page"></div>
+  <img id="art" alt="">
+  <a id="felback" href="https://futureenvironmentslab.co.uk/tools/" target="_blank" rel="noopener">‹ Back to Future Environments Lab</a>
+  <button class="acc" id="teamlink">Visit ImaginationLancaster</button>
+  <div id="pager"><button id="prev">‹ Previous</button><button class="pri" id="next">Next ›</button></div>
+</section>
+
+<style>
+#game{position:absolute;inset:0}
+#top{position:absolute;left:0;top:0;width:1920px;height:64px;z-index:3;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:0 20px 0 24px}
+#top .logo{font-size:28px;margin-right:22px}
+#top button{height:40px;font-size:18px;padding:0 16px}
+#bbar{position:absolute;left:0;top:64px;width:1490px;height:52px;background:var(--teal2);display:flex;align-items:center;gap:8px;padding:0 14px;z-index:2}
+#bbar>b{color:#fff;font-size:17px;margin-right:4px;white-space:nowrap}
+#bbar button{height:36px;font-size:16px;padding:0 12px;border-color:transparent}
+#bbar #bprev,#bbar #bnext{width:36px;padding:0;font-size:22px}
+#btabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}#btabs::-webkit-scrollbar{display:none}
+#btabs button{flex:none;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);color:#fff;font-weight:700}
+#btabs button:hover{background:rgba(255,255,255,.25)}#btabs button.pri{background:#fff;color:var(--teal2)}
+#btabs i{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
+#glab{color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+#gsel{height:36px;border-radius:10px;border:0;font:700 16px "Jaldi";padding:0 8px;color:var(--teal2)}
+#notes{margin-left:auto;display:flex;align-items:center;gap:10px;margin-right:26px}
+#notes b{font-weight:700;font-size:18px}
+.sw{width:30px;height:30px;border:1px solid rgba(0,0,0,.25);cursor:pointer;padding:0;border-radius:2px}.sw:hover{transform:scale(1.13)}
+#zoom{display:flex;gap:6px;margin-right:14px}
+#people{display:flex;align-items:center;gap:6px;margin-left:16px;font-size:16px;color:var(--muted)}
+#people span{display:flex;align-items:center;gap:6px;background:var(--bg);border-radius:16px;padding:4px 10px 4px 8px;color:var(--ink);font-weight:700;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+#people i{flex:none;width:12px;height:12px;border-radius:50%}
+#net{font-size:15px;color:var(--danger);font-weight:700;margin-left:8px}
+#cursors{position:absolute;inset:0;pointer-events:none}
+.cur{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .08s linear}
+.cur b{position:absolute;left:16px;top:18px;color:#fff;font:700 14px/24px "Jaldi";padding:0 9px;border-radius:12px;white-space:nowrap}
+#vp{position:absolute;left:0;top:116px;width:1490px;height:964px;overflow:hidden;cursor:grab;touch-action:none;background:#0e261b}
+/* blank cards: players' writing on the white side (sizes follow the card height --h) */
+.cx{position:absolute;inset:0;pointer-events:none;color:#0e261b;font-family:"Jaldi",sans-serif}
+.cx .ctitle{position:absolute;left:12.05%;width:78.3%;top:27.9%;height:14.8%;font:700 calc(var(--h)*.056)/calc(var(--h)*.074) "Jaldi";overflow:hidden;overflow-wrap:anywhere;white-space:pre-wrap}
+.cx .ctext{position:absolute;left:12.05%;width:78.3%;top:45.7%;height:44.9%;font:400 calc(var(--h)*.048)/1.25 "Jaldi";overflow:hidden;overflow-wrap:anywhere;white-space:pre-wrap}
+.cx .ring{position:absolute;top:24.5%;width:calc(var(--h)*.084);height:calc(var(--h)*.084);margin:calc(var(--h)*-.042) 0 0 calc(var(--h)*-.042);border-radius:50%;box-shadow:0 0 0 calc(var(--h)*.008) #0e261b,0 0 0 calc(var(--h)*.016) #fff}
+.cx .ctab{position:absolute;left:67.7%;width:14.2%;top:0;height:18%;display:grid;place-items:center;font:700 calc(var(--h)*.05)/1 "Jaldi";color:#8c8b8b}
+.cx.done .ctab{color:#2e8b47;font-size:calc(var(--h)*.08)}
+.item.card.draft::after{content:"";position:absolute;inset:-3px;border:2px dashed rgba(107,198,127,.95);border-radius:8px;pointer-events:none}
+.helper .hwrap{position:absolute;left:30px;top:40px;border-radius:14px;overflow:hidden}.helper .hwrap img{position:absolute;inset:0;width:100%;height:100%}
+.helper .hcell{position:absolute;padding:0;border:0;background:transparent;border-radius:6px;cursor:pointer}
+.helper .hcell:hover{box-shadow:0 0 0 3px rgba(255,255,255,.75)}
+.helper .hcell.on::after{content:"";position:absolute;left:50%;top:50%;width:46%;height:60%;margin:-30% 0 0 -23%;border-radius:50%;background:#fff no-repeat center/62% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5l5 5L20 6.5' fill='none' stroke='%230e261b' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.helper.viewer{left:20px;top:40px;width:1880px;height:1000px}
+.helper .hside{position:absolute;left:1360px;right:36px;top:44px}.helper .hside .kind{color:#B423A5;font-size:16px;font-weight:700;margin:0 0 8px}.helper .hside h3{margin:0 0 12px;font-size:30px}
+.helper .hint{font-size:18px;line-height:1.4;color:var(--muted);margin:0 0 18px}
+.helper .hrow{display:flex;flex-direction:column;gap:2px;padding:9px 0;border-top:1px solid var(--line);font-size:17px;line-height:1.3}.helper .hrow b{color:var(--teal2)}.helper .hrow.none span{color:#a0a0a0}
+#bbar #bhelp{background:#B423A5;color:#fff}#bbar #bhelp:hover{background:#951c89}
+.blanked .bwrap{position:absolute;left:40px;top:44px}.blanked .bwrap img{position:absolute;inset:0;width:100%;height:100%}
+.cx.edit{pointer-events:auto}
+.cx.edit textarea{border:0;background:rgba(107,198,127,.08);resize:none;padding:0;color:#0e261b;outline:none;border-radius:6px;-webkit-user-select:text;user-select:text}
+.cx.edit textarea:focus{background:rgba(107,198,127,.16);box-shadow:0 0 0 2px #6bc67f}
+.cx.edit textarea::placeholder{color:#a3a3a3;font-weight:400}
+.cx.edit .dot{position:absolute;top:24.5%;width:calc(var(--h)*.068);height:calc(var(--h)*.068);margin:calc(var(--h)*-.034) 0 0 calc(var(--h)*-.034);border-radius:50%;padding:0;border:0;background:transparent;cursor:pointer}
+.cx.edit .dot:hover:not(:disabled){box-shadow:0 0 0 3px rgba(14,38,27,.35)}.cx.edit .dot:disabled{cursor:default}
+.blanked .binfo{position:absolute;left:960px;right:44px;top:52px}.blanked .binfo p{font-size:20px;line-height:1.4;margin:0 0 14px}
+.blanked .binfo .kind{color:#3d9c55;font-size:16px;font-weight:700;margin-bottom:8px}.blanked .binfo h3{margin:0 0 14px;font-size:30px}
+#vp.panning{cursor:grabbing}
+#board{position:absolute;left:0;top:0;width:1684px;height:1190px;transform-origin:0 0}
+#board>img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#dec{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#dec polygon{cursor:pointer;fill:transparent}
+#dec text{font:700 17px "Jaldi";pointer-events:none;text-anchor:middle;dominant-baseline:central}
+.fld{position:absolute;border:0;background:transparent;font:700 19px "Jaldi";color:var(--ink);padding:0 4px;border-radius:8px;-webkit-user-select:text;user-select:text}
+.fld:focus{outline:3px solid var(--teal);outline-offset:0}.fld::placeholder{color:transparent}.fld:hover::placeholder{color:var(--muted);font-weight:400}
+#board .onboard{position:absolute;left:1290px;top:1083px;width:206px;height:48px;border:0;border-radius:10px;background:#B423A5;color:#fff;font:700 20px/1 "Jaldi",sans-serif;box-shadow:0 3px 8px rgba(0,0,0,.25);cursor:pointer;z-index:1}
+#board .onboard:hover{background:#951c89}
+.cell{position:absolute;border:0;background:transparent;resize:none;padding:2px 5px;font:400 14px/1.05 "Jaldi",sans-serif;color:#0e261b;overflow:hidden;border-radius:4px;-webkit-user-select:text;user-select:text}
+.cell:hover{background:rgba(255,255,255,.45)}.cell:focus{outline:2px solid var(--teal);background:rgba(255,255,255,.7)}.cell::placeholder{color:transparent}.cell:hover::placeholder{color:#8c8b8b}
+.tog{position:absolute;height:24px;border-radius:8px;cursor:pointer}.tog:hover{outline:2px dashed rgba(14,38,27,.35)}.tog.on{background:rgba(94,223,232,.55)}
+.item{position:absolute;cursor:pointer}
+.card{width:154.2px;height:215.4px;filter:drop-shadow(3px 6px 5px rgba(0,0,0,.22))}
+.card img{width:100%;height:100%;display:block;pointer-events:none}
+.note{width:150px;height:150px;box-shadow:inset 0 12px 0 rgba(0,0,0,.08),3px 6px 10px rgba(0,0,0,.16);padding:18px 10px 6px}
+.note .nt{height:100%;overflow:hidden;position:relative;z-index:1}
+.note textarea{position:relative;z-index:1}
+.note .nt{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.2;color:inherit}
+.note .nt:empty::before{content:"Double-click\A to write";white-space:pre;display:block;text-align:center;margin-top:26px;opacity:.5;font-size:17px}
+.note textarea{width:100%;height:100%;border:0;background:transparent;resize:none;font:inherit;line-height:1.2;color:inherit;padding:0;outline:none;-webkit-user-select:text;user-select:text}
+.note.editing{outline:2px solid var(--teal)}
+.node{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;border:3px solid var(--teal);display:none;cursor:crosshair;z-index:2}
+.node.t{left:50%;top:0}.node.r{left:100%;top:50%}.node.b{left:50%;top:100%}.node.l{left:0;top:50%}
+.node:hover,.node.hot{background:var(--green);transform:scale(1.25)}
+.note:hover .node,.note.near .node,.note.sel .node,#board.linking .note .node{display:block}
+#links{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#links .hitp{stroke:transparent;stroke-width:16;fill:none;pointer-events:stroke;cursor:pointer}
+#links .ln{stroke:var(--teal);stroke-width:3;fill:none}
+#links .ln.sel{stroke:#e4572e;stroke-width:4}
+#links .tmp{stroke:var(--teal);stroke-width:3;fill:none;stroke-dasharray:8 6}
+.icon{width:48px;height:48px;filter:drop-shadow(2px 3px 3px rgba(0,0,0,.25))}
+.icon img{width:100%;height:100%;display:block;pointer-events:none}
+#icons{display:flex;align-items:center;gap:8px;margin-right:26px}#icons b{font-weight:700;font-size:18px}
+#icons button{width:44px;padding:0;display:grid;place-items:center}#icons img{width:28px;height:28px;pointer-events:none}
+.item.sel{outline:3px solid var(--teal);outline-offset:2px}
+#hint{position:absolute;left:20px;bottom:12px;max-width:1450px;background:rgba(255,255,255,.94);border-radius:14px;padding:7px 20px;color:var(--muted);font-size:16px;line-height:1.45;pointer-events:none}
+#deck{position:absolute;left:1490px;top:64px;width:430px;height:1016px;background:#fff;border-left:1px solid var(--line)}
+#deck h2{margin:18px 24px 14px;font-size:26px;line-height:1.1}
+#dtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 24px}#dtabs button{height:36px;font-size:14px;padding:0 6px;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+#dtabs i{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+#dset{display:flex;align-items:center;gap:8px;margin:12px 24px 0;font-weight:700;font-size:17px;color:var(--teal2)}#dset i{width:14px;height:14px;border-radius:50%}
+#draw{margin:10px 24px 0;width:382px;height:40px}
+#list{position:absolute;top:236px;bottom:0;left:0;right:0;overflow-y:auto;padding:10px 24px 20px;display:grid;grid-template-columns:175px 175px;gap:8px 22px;align-content:start}
+.th{position:relative;cursor:grab;touch-action:none}
+.th img{width:175px;height:244px;display:block;border-radius:8px;box-shadow:2px 4px 8px rgba(0,0,0,.12);pointer-events:none}
+.th:hover img{outline:3px solid var(--teal);outline-offset:2px}
+.th.used img{opacity:.5}
+.th.land img{height:125px}.th .badge{position:absolute;left:8px;bottom:56px;background:var(--teal);color:#fff;font:700 14px/26px "Jaldi";padding:0 12px;border-radius:13px}
+.th .tt{display:flex;gap:6px;margin-top:6px;font:700 15px/1.2 "Jaldi";color:var(--ink);min-height:40px}
+.th .tt i{flex:none;width:12px;height:12px;border-radius:3px;margin-top:3px}
+#ghost{position:absolute;width:154px;height:215px;pointer-events:none;opacity:.85;border-radius:7px;display:none;z-index:50}
+</style>
+<section id="game" hidden>
+  <header id="top">
+    <div class="logo">Geodesign<sup>UX</sup></div>
+    <button id="bmenu">Menu</button>
+    <div id="people" hidden></div><span id="net" hidden>Reconnecting…</span>
+    <div id="notes"><b>Post-it</b></div>
+    <div id="icons"><b>Icon</b></div>
+    <div id="zoom"><button id="zout" aria-label="Zoom out">−</button><button id="zfit">Fit</button><button id="zin" aria-label="Zoom in">+</button></div>
+    <button class="pri" id="bpdf">Export results as PDF</button>
+  </header>
+  <nav id="bbar" aria-label="Gameboards">
+    <button id="bprev" aria-label="Previous gameboard" title="Previous gameboard (PageUp)">‹</button>
+    <div id="btabs"></div>
+    <button id="bnext" aria-label="Next gameboard" title="Next gameboard (PageDown)">›</button>
+    <button class="acc" id="badd" title="Start a new iteration of a gameboard">Iterate</button>
+    <button id="bhelp" class="acc" title="Tick the methods to use for each geodesign model" hidden>Methods Helper</button>
+    <label id="glab">Gameboard <select id="gsel" aria-label="Gameboard for this board"></select></label>
+    <button class="dan" id="bclear">Clear</button>
+    <button class="dan" id="bdel">Delete board</button>
+  </nav>
+  <div id="vp">
+    <div id="board">
+      <img id="bimg" src="ui/board1.webp" alt="Geodesign UX gameboard">
+      <svg id="dec" viewBox="0 0 1684 1190"></svg>
+      <input class="fld" id="fproj" maxlength="60" placeholder="click to type" style="left:100px;top:1083px;width:192px;height:33px" aria-label="Project">
+      <input class="fld" id="fdate" maxlength="20" placeholder="type" style="left:80px;top:1129px;width:66px;height:33px" aria-label="Date">
+      <input class="fld" id="fiter" maxlength="14" placeholder="type" style="left:236px;top:1129px;width:58px;height:33px;text-align:center" aria-label="Iteration">
+      <textarea class="fld" id="fnotes" maxlength="600" placeholder="click to type notes" style="left:380px;top:1085px;width:456px;height:76px;resize:none;font-weight:400;font-size:15px;line-height:18px;padding:2px 4px" aria-label="Notes"></textarea>
+      <div id="cells"></div>
+      <button id="bhelp2" class="onboard" title="Tick the methods to use for each geodesign model" hidden>Methods Helper</button>
+      <div class="tog" id="tconf" title="Conflict?"></div>
+      <div class="tog" id="tres" title="Resolution?"></div>
+      <svg id="links" viewBox="0 0 1684 1190"><defs><marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0e261b"/></marker><marker id="arws" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#e4572e"/></marker></defs><g id="lg"></g></svg>
+      <div id="items"></div>
+      <div id="cursors"></div>
+    </div>
+  </div>
+  <aside id="deck">
+    <h2 class="head">Card deck</h2>
+    <div id="dtabs"></div>
+    <div id="dset"></div>
+    <button class="acc" id="draw">Deal the next card</button>
+    <div id="list"></div>
+  </aside>
+  <div id="hint">Switch gameboards with the tabs above, keys 1-5 or PageUp/PageDown · Drag cards onto the board · Double-click a card to see front &amp; reverse · F flips a card<br>Double-click a post-it to write · Drag its dots to connect post-its · Right-click for options · Scroll to zoom · Drag empty space to pan · M mutes sounds</div>
+</section>
+<img id="ghost" alt="">
+
+<style>
+#ov{position:absolute;inset:0;z-index:100}
+#ov .back{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.panel{position:absolute;background:#fff;border-radius:20px}
+.viewer{left:260px;top:140px;width:1400px;height:760px}
+.viewer .side{position:absolute;top:30px;font:700 18px "Jaldi";color:var(--muted)}
+.viewer img{position:absolute;top:64px;width:372.6px;height:520.6px}
+.viewer .info{position:absolute;left:860px;right:48px;top:56px}
+.viewer .kind{font:700 16px "Jaldi";color:var(--teal);margin:0 0 10px}
+.viewer .chip{display:inline-block;padding:0 14px;border-radius:17px;font:700 17px/34px "Jaldi";margin-bottom:18px}
+.viewer h3{margin:0 0 16px;font-size:30px;line-height:1.2;color:var(--ink)}
+.viewer p{margin:0;font-size:22px;line-height:1.4}
+.viewer .acts{position:absolute;left:40px;right:48px;bottom:30px;display:flex;gap:12px}
+.viewer .acts button{height:50px}.viewer .acts .close{margin-left:auto;width:130px}
+.ctx{width:auto;min-width:210px;padding:6px;box-shadow:3px 5px 14px rgba(0,0,0,.2);border:1px solid var(--line);border-radius:12px}
+.ctx button{display:block;width:100%;white-space:nowrap;padding:0 16px;border:0;text-align:left;font-weight:400;color:var(--ink);height:42px;border-radius:8px}
+.ctx button:hover{background:var(--soft)}.ctx button.d{color:var(--danger)}
+.confirm{left:640px;top:415px;width:640px;height:250px;padding:40px}
+.confirm h3{margin:0 0 18px;font-size:30px}.confirm p{margin:0;color:var(--muted);font-size:21px}
+.confirm .acts{position:absolute;right:40px;bottom:30px;display:flex;gap:12px}.confirm button{width:150px;height:50px}
+#toast{position:absolute;left:745px;bottom:62px;transform:translateX(-50%);background:var(--teal);color:#fff;border-radius:24px;padding:12px 24px;font-size:19px;opacity:0;transition:opacity .4s;pointer-events:none;z-index:200;white-space:nowrap}
+#toast.on{opacity:1}
+#busy{position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:300;display:none}
+#busy div{position:absolute;left:700px;top:480px;width:520px;height:120px;background:#fff;border-radius:18px;display:grid;place-items:center;font-size:28px}
+#loading{position:absolute;inset:0;background:var(--bg);z-index:400;display:grid;place-items:center;font-size:24px;color:var(--muted)}
+</style>
+<div id="ov" hidden></div>
+<div id="toast"></div>
+<div id="busy"><div class="head">Exporting PDF…</div></div>
+<div id="loading">Loading the Geodesign UX card pack…</div>
+</div>
+
+<script src="data.js"></script>
+<script src="ops.js"></script>
+<script src="lib/jspdf.umd.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

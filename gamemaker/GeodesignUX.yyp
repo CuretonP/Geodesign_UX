@@ -1,0 +1,829 @@
+{
+  "$GMProject": "",
+  "%Name": "GeodesignUX",
+  "AudioGroups": [
+    {
+      "$GMAudioGroup": "v1",
+      "%Name": "audiogroup_default",
+      "exportDir": "",
+      "name": "audiogroup_default",
+      "resourceType": "GMAudioGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    }
+  ],
+  "configs": {
+    "children": [],
+    "name": "Default"
+  },
+  "defaultScriptType": 1,
+  "Folders": [
+    {
+      "$GMFolder": "",
+      "%Name": "Objects",
+      "folderPath": "folders/Objects.yy",
+      "name": "Objects",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Rooms",
+      "folderPath": "folders/Rooms.yy",
+      "name": "Rooms",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Scripts",
+      "folderPath": "folders/Scripts.yy",
+      "name": "Scripts",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Sprites",
+      "folderPath": "folders/Sprites.yy",
+      "name": "Sprites",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Cards",
+      "folderPath": "folders/Sprites/Cards.yy",
+      "name": "Cards",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Blanks",
+      "folderPath": "folders/Sprites/Cards/Blanks.yy",
+      "name": "Blanks",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Conflict_Resolution",
+      "folderPath": "folders/Sprites/Cards/Conflict_Resolution.yy",
+      "name": "Conflict_Resolution",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Instructions",
+      "folderPath": "folders/Sprites/Cards/Instructions.yy",
+      "name": "Instructions",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Stage1_Baseline",
+      "folderPath": "folders/Sprites/Cards/Stage1_Baseline.yy",
+      "name": "Stage1_Baseline",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Stage2_Geodesign",
+      "folderPath": "folders/Sprites/Cards/Stage2_Geodesign.yy",
+      "name": "Stage2_Geodesign",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Stage3_Methods",
+      "folderPath": "folders/Sprites/Cards/Stage3_Methods.yy",
+      "name": "Stage3_Methods",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Stage4_Scenarios",
+      "folderPath": "folders/Sprites/Cards/Stage4_Scenarios.yy",
+      "name": "Stage4_Scenarios",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Stage5_Outcomes",
+      "folderPath": "folders/Sprites/Cards/Stage5_Outcomes.yy",
+      "name": "Stage5_Outcomes",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Gameboards",
+      "folderPath": "folders/Sprites/Gameboards.yy",
+      "name": "Gameboards",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    }
+  ],
+  "ForcedPrefabProjectReferences": [],
+  "IncludedFiles": [
+    {
+      "$GMIncludedFile": "",
+      "%Name": "Jaldi-Bold.ttf",
+      "CopyToMask": -1,
+      "filePath": "datafiles/fonts",
+      "name": "Jaldi-Bold.ttf",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "Jaldi-OFL.txt",
+      "CopyToMask": -1,
+      "filePath": "datafiles/fonts",
+      "name": "Jaldi-OFL.txt",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    }
+  ],
+  "isEcma": false,
+  "LibraryEmitters": [],
+  "MetaData": {
+    "IDEVersion": "2024.8.1.171"
+  },
+  "name": "GeodesignUX",
+  "resources": [
+    {
+      "id": {
+        "name": "obj_card",
+        "path": "objects/obj_card/obj_card.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_controller",
+        "path": "objects/obj_controller/obj_controller.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_table",
+        "path": "rooms/rm_table/rm_table.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_cards",
+        "path": "scripts/scr_cards/scr_cards.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_util",
+        "path": "scripts/scr_util/scr_util.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_base_01_back",
+        "path": "sprites/spr_base_01_back/spr_base_01_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_base_01_front",
+        "path": "sprites/spr_base_01_front/spr_base_01_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_base_02_back",
+        "path": "sprites/spr_base_02_back/spr_base_02_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_base_02_front",
+        "path": "sprites/spr_base_02_front/spr_base_02_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_base_03_back",
+        "path": "sprites/spr_base_03_back/spr_base_03_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_base_03_front",
+        "path": "sprites/spr_base_03_front/spr_base_03_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_base_04_back",
+        "path": "sprites/spr_base_04_back/spr_base_04_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_base_04_front",
+        "path": "sprites/spr_base_04_front/spr_base_04_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_base_05_back",
+        "path": "sprites/spr_base_05_back/spr_base_05_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_base_05_front",
+        "path": "sprites/spr_base_05_front/spr_base_05_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_base_06_back",
+        "path": "sprites/spr_base_06_back/spr_base_06_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_base_06_front",
+        "path": "sprites/spr_base_06_front/spr_base_06_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_blank_01_back",
+        "path": "sprites/spr_blank_01_back/spr_blank_01_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_blank_01_front",
+        "path": "sprites/spr_blank_01_front/spr_blank_01_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_blank_02_back",
+        "path": "sprites/spr_blank_02_back/spr_blank_02_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_blank_02_front",
+        "path": "sprites/spr_blank_02_front/spr_blank_02_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_blank_03_back",
+        "path": "sprites/spr_blank_03_back/spr_blank_03_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_blank_03_front",
+        "path": "sprites/spr_blank_03_front/spr_blank_03_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_blank_04_back",
+        "path": "sprites/spr_blank_04_back/spr_blank_04_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_blank_04_front",
+        "path": "sprites/spr_blank_04_front/spr_blank_04_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_blank_05_back",
+        "path": "sprites/spr_blank_05_back/spr_blank_05_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_blank_05_front",
+        "path": "sprites/spr_blank_05_front/spr_blank_05_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_blank_06_back",
+        "path": "sprites/spr_blank_06_back/spr_blank_06_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_blank_06_front",
+        "path": "sprites/spr_blank_06_front/spr_blank_06_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_board_stage1",
+        "path": "sprites/spr_board_stage1/spr_board_stage1.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_board_stage2",
+        "path": "sprites/spr_board_stage2/spr_board_stage2.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_board_stage3",
+        "path": "sprites/spr_board_stage3/spr_board_stage3.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_board_stage4",
+        "path": "sprites/spr_board_stage4/spr_board_stage4.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_board_stage5",
+        "path": "sprites/spr_board_stage5/spr_board_stage5.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_cr_01_back",
+        "path": "sprites/spr_cr_01_back/spr_cr_01_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_cr_01_front",
+        "path": "sprites/spr_cr_01_front/spr_cr_01_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_cr_02_back",
+        "path": "sprites/spr_cr_02_back/spr_cr_02_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_cr_02_front",
+        "path": "sprites/spr_cr_02_front/spr_cr_02_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_geo_01_back",
+        "path": "sprites/spr_geo_01_back/spr_geo_01_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_geo_01_front",
+        "path": "sprites/spr_geo_01_front/spr_geo_01_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_geo_02_back",
+        "path": "sprites/spr_geo_02_back/spr_geo_02_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_geo_02_front",
+        "path": "sprites/spr_geo_02_front/spr_geo_02_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_geo_03_back",
+        "path": "sprites/spr_geo_03_back/spr_geo_03_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_geo_03_front",
+        "path": "sprites/spr_geo_03_front/spr_geo_03_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_geo_04_back",
+        "path": "sprites/spr_geo_04_back/spr_geo_04_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_geo_04_front",
+        "path": "sprites/spr_geo_04_front/spr_geo_04_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_geo_05_back",
+        "path": "sprites/spr_geo_05_back/spr_geo_05_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_geo_05_front",
+        "path": "sprites/spr_geo_05_front/spr_geo_05_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_geo_06_back",
+        "path": "sprites/spr_geo_06_back/spr_geo_06_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_geo_06_front",
+        "path": "sprites/spr_geo_06_front/spr_geo_06_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_instr_01_back",
+        "path": "sprites/spr_instr_01_back/spr_instr_01_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_instr_01_front",
+        "path": "sprites/spr_instr_01_front/spr_instr_01_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_instr_02_back",
+        "path": "sprites/spr_instr_02_back/spr_instr_02_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_instr_02_front",
+        "path": "sprites/spr_instr_02_front/spr_instr_02_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_instr_03_back",
+        "path": "sprites/spr_instr_03_back/spr_instr_03_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_instr_03_front",
+        "path": "sprites/spr_instr_03_front/spr_instr_03_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_instr_04_back",
+        "path": "sprites/spr_instr_04_back/spr_instr_04_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_instr_04_front",
+        "path": "sprites/spr_instr_04_front/spr_instr_04_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_meth_00_back",
+        "path": "sprites/spr_meth_00_back/spr_meth_00_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_meth_00_front",
+        "path": "sprites/spr_meth_00_front/spr_meth_00_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_meth_01_back",
+        "path": "sprites/spr_meth_01_back/spr_meth_01_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_meth_01_front",
+        "path": "sprites/spr_meth_01_front/spr_meth_01_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_meth_02_back",
+        "path": "sprites/spr_meth_02_back/spr_meth_02_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_meth_02_front",
+        "path": "sprites/spr_meth_02_front/spr_meth_02_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_meth_03_back",
+        "path": "sprites/spr_meth_03_back/spr_meth_03_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_meth_03_front",
+        "path": "sprites/spr_meth_03_front/spr_meth_03_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_meth_04_back",
+        "path": "sprites/spr_meth_04_back/spr_meth_04_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_meth_04_front",
+        "path": "sprites/spr_meth_04_front/spr_meth_04_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_meth_05_back",
+        "path": "sprites/spr_meth_05_back/spr_meth_05_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_meth_05_front",
+        "path": "sprites/spr_meth_05_front/spr_meth_05_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_meth_06_back",
+        "path": "sprites/spr_meth_06_back/spr_meth_06_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_meth_06_front",
+        "path": "sprites/spr_meth_06_front/spr_meth_06_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_meth_07_back",
+        "path": "sprites/spr_meth_07_back/spr_meth_07_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_meth_07_front",
+        "path": "sprites/spr_meth_07_front/spr_meth_07_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_meth_08_back",
+        "path": "sprites/spr_meth_08_back/spr_meth_08_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_meth_08_front",
+        "path": "sprites/spr_meth_08_front/spr_meth_08_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_meth_09_back",
+        "path": "sprites/spr_meth_09_back/spr_meth_09_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_meth_09_front",
+        "path": "sprites/spr_meth_09_front/spr_meth_09_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_meth_10_back",
+        "path": "sprites/spr_meth_10_back/spr_meth_10_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_meth_10_front",
+        "path": "sprites/spr_meth_10_front/spr_meth_10_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_meth_11_back",
+        "path": "sprites/spr_meth_11_back/spr_meth_11_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_meth_11_front",
+        "path": "sprites/spr_meth_11_front/spr_meth_11_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_out_01_back",
+        "path": "sprites/spr_out_01_back/spr_out_01_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_out_01_front",
+        "path": "sprites/spr_out_01_front/spr_out_01_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_out_02_back",
+        "path": "sprites/spr_out_02_back/spr_out_02_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_out_02_front",
+        "path": "sprites/spr_out_02_front/spr_out_02_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_out_03_back",
+        "path": "sprites/spr_out_03_back/spr_out_03_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_out_03_front",
+        "path": "sprites/spr_out_03_front/spr_out_03_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_out_04_back",
+        "path": "sprites/spr_out_04_back/spr_out_04_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_out_04_front",
+        "path": "sprites/spr_out_04_front/spr_out_04_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_out_05_back",
+        "path": "sprites/spr_out_05_back/spr_out_05_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_out_05_front",
+        "path": "sprites/spr_out_05_front/spr_out_05_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_out_06_back",
+        "path": "sprites/spr_out_06_back/spr_out_06_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_out_06_front",
+        "path": "sprites/spr_out_06_front/spr_out_06_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_scen_01_back",
+        "path": "sprites/spr_scen_01_back/spr_scen_01_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_scen_01_front",
+        "path": "sprites/spr_scen_01_front/spr_scen_01_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_scen_02_back",
+        "path": "sprites/spr_scen_02_back/spr_scen_02_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_scen_02_front",
+        "path": "sprites/spr_scen_02_front/spr_scen_02_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_scen_03_back",
+        "path": "sprites/spr_scen_03_back/spr_scen_03_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_scen_03_front",
+        "path": "sprites/spr_scen_03_front/spr_scen_03_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_scen_04_back",
+        "path": "sprites/spr_scen_04_back/spr_scen_04_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_scen_04_front",
+        "path": "sprites/spr_scen_04_front/spr_scen_04_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_scen_05_back",
+        "path": "sprites/spr_scen_05_back/spr_scen_05_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_scen_05_front",
+        "path": "sprites/spr_scen_05_front/spr_scen_05_front.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_scen_06_back",
+        "path": "sprites/spr_scen_06_back/spr_scen_06_back.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_scen_06_front",
+        "path": "sprites/spr_scen_06_front/spr_scen_06_front.yy"
+      }
+    }
+  ],
+  "resourceType": "GMProject",
+  "resourceVersion": "2.0",
+  "RoomOrderNodes": [
+    {
+      "roomId": {
+        "name": "rm_table",
+        "path": "rooms/rm_table/rm_table.yy"
+      }
+    }
+  ],
+  "templateType": "game",
+  "TextureGroups": [
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Default",
+      "autocrop": true,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "default",
+      "mipsToGenerate": 0,
+      "name": "Default",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    }
+  ]
+}
