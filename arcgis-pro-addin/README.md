@@ -6,7 +6,7 @@ It's the full browser game, with five stage gameboards, blank cards, the Methods
 
 ## Install
 
-1. Download **GeodesignUX.esriAddinX** from the repository's [ArcGIS Pro add-in (latest)](https://github.com/CuretonP/Geodesign_UX/releases/tag/arcgis-pro-addin-latest) release.
+1. Download **[GeodesignUX.esriAddinX](https://github.com/CuretonP/Geodesign_UX/raw/main/arcgis-pro-addin/GeodesignUX.esriAddinX)** from this folder, or from the [ArcGIS Pro add-in (latest)](https://github.com/CuretonP/Geodesign_UX/releases/tag/arcgis-pro-addin-latest) release.
 2. Close ArcGIS Pro, then double-click the file and choose **Install Add-In**.
 3. Start ArcGIS Pro and open a project. The **Geodesign UX** tab is on the ribbon, and the add-in also appears on the **Add-In** tab.
 

@@ -4,4 +4,4 @@ data/
 # ArcGIS Pro add-in build output
 arcgis-pro-addin/**/bin/
 arcgis-pro-addin/**/obj/
-*.esriAddinX
+arcgis-pro-addin/GeodesignUX/**/*.esriAddinX

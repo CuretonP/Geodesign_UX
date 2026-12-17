@@ -102,7 +102,7 @@ Shortcode options: `[geodesign_ux width="1200px"]` sets a maximum width, and `fu
 
 ### ArcGIS Pro
 
-The add-in in `arcgis-pro-addin/` adds a **Geodesign UX** tab to the ArcGIS Pro ribbon. Its button opens the game in a pane that you can dock beside a map. Download **GeodesignUX.esriAddinX** from the [ArcGIS Pro add-in (latest)](https://github.com/CuretonP/Geodesign_UX/releases/tag/arcgis-pro-addin-latest) release and double-click it to install. See [arcgis-pro-addin/README.md](arcgis-pro-addin/README.md).
+The add-in in `arcgis-pro-addin/` adds a **Geodesign UX** tab to the ArcGIS Pro ribbon. Its button opens the game in a pane that you can dock beside a map. Download **[GeodesignUX.esriAddinX](https://github.com/CuretonP/Geodesign_UX/raw/main/arcgis-pro-addin/GeodesignUX.esriAddinX)** (also on the [ArcGIS Pro add-in (latest)](https://github.com/CuretonP/Geodesign_UX/releases/tag/arcgis-pro-addin-latest) release) and double-click it to install. See [arcgis-pro-addin/README.md](arcgis-pro-addin/README.md).
 
 ### GameMaker
 
