@@ -29,6 +29,8 @@ There are 48 cards, and each has a front (the questions and activity) and a reve
 | Any stage | Blanks | 6 cards to write your own | – |
 | Any stage | Conflict & Resolution | 2, also in every stage deck | – |
 
+**Design files:** the card pack and gameboards are also available as a [Figma Community file](https://www.figma.com/community/file/1254026437116352677), with the original artwork, fonts and colours.
+
 ## How to play
 
 1. Start a session. There is one gameboard for each stage: switch with the tabs, keys **1–5** or **PageUp/PageDown**, or press **Iterate** to start another iteration of any stage's board.
@@ -125,7 +127,7 @@ Issues and pull requests are welcome. To change the decks, gameboards, Methods H
 
 ## Credits
 
-- **Card pack and gameboards:** Paul Cureton and Lisha He, ImaginationLancaster, Lancaster University.
+- **Card pack and gameboards:** Paul Cureton and Lisha He, ImaginationLancaster, Lancaster University. Design files on [Figma Community](https://www.figma.com/community/file/1254026437116352677).
 - **Published by:** [Future Environments Lab](https://futureenvironmentslab.co.uk/).
 - **Method:** adapted from Steinitz, C. (2012) *A Framework for Geodesign: Changing Geography by Design*, Redlands: ESRI Press.
 
